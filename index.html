@@ -1,0 +1,472 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiln &amp; Table — Studio Provisions</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D9534F',
+        'light-primary': '#00366F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E4D8C',
+        'light-on-primary-container': '#9CC0FF',
+        'light-secondary': '#AC3231',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FD6D67',
+        'light-on-secondary-container': '#6D000C',
+        'light-tertiary': '#572A00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#793D00',
+        'light-on-tertiary-container': '#FFAB6A',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F5',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F5',
+        'light-surface-dim': '#DBDAD6',
+        'light-surface-bright': '#FBF9F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EF',
+        'light-surface-container': '#EFEEEA',
+        'light-surface-container-high': '#EAE8E4',
+        'light-surface-container-highest': '#E4E2DE',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#DFE2EE',
+        'light-on-surface-variant': '#434750',
+        'light-outline': '#737781',
+        'light-outline-variant': '#C3C6D2',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#A9C7FF',
+        'dark-primary': '#A9C7FF',
+        'dark-on-primary': '#003063',
+        'dark-primary-container': '#1E4D8C',
+        'dark-on-primary-container': '#9CC0FF',
+        'dark-secondary': '#FFB3AE',
+        'dark-on-secondary': '#68000B',
+        'dark-secondary-container': '#8B191D',
+        'dark-on-secondary-container': '#FF9992',
+        'dark-tertiary': '#FFB781',
+        'dark-on-tertiary': '#4E2500',
+        'dark-tertiary-container': '#793D00',
+        'dark-on-tertiary-container': '#FFAB6A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DE',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393937',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DE',
+        'dark-surface-variant': '#434750',
+        'dark-on-surface-variant': '#C3C6D2',
+        'dark-outline': '#8D919B',
+        'dark-outline-variant': '#434750',
+        'dark-inverse-surface': '#E4E2DE',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#335E9E',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Work Sans"', 'sans-serif'],
+        'label': ['"Work Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body class="min-h-[1024px] bg-light-surface text-light-on-surface font-body flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sticky Storefront Header -->
+  <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+    <div class="w-full max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-md flex flex-wrap md:flex-nowrap items-center justify-between gap-gutter-md">
+      <!-- Brand Mark -->
+      <a href="#top" class="inline-flex items-center gap-gutter-sm text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary text-light-on-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">table_restaurant</span>
+        </span>
+        <span class="font-headline text-headline-md text-light-on-surface whitespace-nowrap" data-design-text-token="headline-md">Kiln &amp; Table</span>
+      </a>
+
+      <!-- Live Search Bar -->
+      <!-- COMPONENT: searchbar-standard -->
+      <form id="search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="order-3 md:order-2 relative flex items-center w-full md:flex-1 md:max-w-md" onsubmit="return false;">
+        <span class="material-symbols-outlined absolute left-3 text-title-md text-light-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+        <input id="search-input" type="search" aria-label="Search products by name" placeholder="Search stoneware, kettles, linen..." class="w-full pl-10 pr-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+      </form>
+
+      <!-- Back to Catalogue (shown during Checkout) -->
+      <button id="back-to-catalogue-btn" type="button" hidden class="order-2 md:order-3 inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded px-gutter-xs py-gutter-xs transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg">Back to catalogue</span>
+      </button>
+
+      <!-- Bag Trigger -->
+      <!-- COMPONENT: button-with-icon -->
+      <button id="cart-open-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" aria-label="Open shopping bag" aria-expanded="false" aria-controls="cart-drawer" class="order-2 md:order-3 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Bag</span>
+        <span id="header-cart-count" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-light-secondary text-light-on-secondary font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">0</span>
+        <span id="header-cart-total" class="hidden sm:inline font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">$0.00</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Storefront Content -->
+  <main id="top" class="flex-1 w-full max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-lg md:py-gutter-xl flex flex-col gap-gutter-lg">
+
+    <!-- View 1: Catalogue -->
+    <div id="catalogue-view" class="flex flex-col gap-gutter-lg">
+
+    <!-- Editorial Title & Live Result Summary -->
+    <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs max-w-prose">
+        <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">Studio Provisions</h1>
+        <p class="font-body text-body-md md:text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+          Small-batch stoneware, pour-over tools, and natural table linens crafted for daily use.
+        </p>
+      </div>
+      <p id="results-summary" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums shrink-0" data-design-text-token="mono-sm">
+        Showing 12 of 12 items
+      </p>
+    </section>
+
+    <!-- Category Filter Chips & Sort Control -->
+    <section aria-label="Filter and sort products" class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+      <!-- Category Chips -->
+      <div id="category-filters" role="group" aria-label="Filter by category" class="flex flex-wrap items-center gap-gutter-sm">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Sort Select -->
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <label for="sort-select" class="font-label text-label-sm text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-sm">Sort by</label>
+        <select id="sort-select" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-xs font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating-desc">Rating: High to Low</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Product Grid -->
+    <section aria-label="Product catalogue">
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+        <!-- Product cards rendered from products.json by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" hidden class="flex flex-col items-center justify-center text-center py-section px-gutter-lg rounded border border-light-outline-variant bg-light-surface-container-low gap-gutter-md">
+        <span class="material-symbols-outlined text-display-lg text-light-on-surface-variant" aria-hidden="true">search_off</span>
+        <div class="flex flex-col gap-gutter-xs max-w-md">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">No matching products</h2>
+          <p id="empty-state-message" class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            No items matched your current search or category filter. Try clearing your filters to see all 12 studio pieces.
+          </p>
+        </div>
+        <!-- COMPONENT: button-secondary -->
+        <button id="reset-filters-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Reset filters</span>
+        </button>
+      </div>
+    </section>
+
+    </div> <!-- End #catalogue-view -->
+
+    <!-- View 2: Checkout & Confirmation -->
+    <div id="checkout-view" hidden class="flex flex-col gap-gutter-lg">
+
+      <!-- Checkout Page Heading -->
+      <section class="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-lg">
+        <h1 id="checkout-page-title" class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+          Checkout
+        </h1>
+        <p id="checkout-page-subtitle" class="font-body text-body-md md:text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+          Complete your shipping and payment details to place your studio order.
+        </p>
+      </section>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left Column: Checkout Form OR Confirmation View -->
+        <section class="lg:col-span-7 flex flex-col gap-gutter-lg">
+
+          <!-- Checkout Form -->
+          <form id="checkout-form" class="flex flex-col gap-gutter-lg" novalidate>
+
+            <!-- Contact & Shipping -->
+            <div class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Shipping details</h2>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="customer-name" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Full name</label>
+                  <input id="customer-name" name="name" type="text" required value="Clara Jensen" autocomplete="name" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="customer-email" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Email address</label>
+                  <input id="customer-email" name="email" type="email" required value="clara.jensen@studio-mail.org" autocomplete="email" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="shipping-address" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Street address</label>
+                <input id="shipping-address" name="address" type="text" required value="418 NW Alder Street, Apt 3B" autocomplete="street-address" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="shipping-city" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">City</label>
+                  <input id="shipping-city" name="city" type="text" required value="Portland, OR" autocomplete="address-level2" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="shipping-zip" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Postal code</label>
+                  <input id="shipping-zip" name="zip" type="text" required value="97209" autocomplete="postal-code" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+                </div>
+              </div>
+            </div>
+
+            <!-- Segmented Card Payment -->
+            <div class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Payment method</h2>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Card</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="card-number" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Card number</label>
+                <input id="card-number" name="cardNumber" type="text" inputmode="numeric" required value="4242 4242 4242 4242" autocomplete="cc-number" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              </div>
+
+              <div class="grid grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="card-expiry" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Expiry (MM/YY)</label>
+                  <input id="card-expiry" name="cardExpiry" type="text" inputmode="numeric" required value="09/28" autocomplete="cc-exp" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="card-cvc" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">CVC</label>
+                  <input id="card-cvc" name="cardCvc" type="text" inputmode="numeric" required value="842" autocomplete="cc-csc" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+                </div>
+              </div>
+
+              <p id="form-error" hidden class="font-body text-body-md text-light-error" role="alert" data-design-text-token="body-md">
+                Please fill in all required shipping and payment fields.
+              </p>
+
+              <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <!-- COMPONENT: button-primary -->
+                <button id="pay-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+                  <span id="pay-btn-label" class="font-label text-label-lg tabular-nums" data-design-text-token="label-lg">Pay $0.00</span>
+                </button>
+
+                <p class="flex items-center justify-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant text-center" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified_user</span>
+                  Encrypted checkout · Packed and shipped from our Portland studio
+                </p>
+              </div>
+            </div>
+          </form>
+
+          <!-- Confirmation State (shown after submit) -->
+          <section id="confirmation-view" hidden aria-live="polite" class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex items-start gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-variant text-light-primary shrink-0">
+                <span class="material-symbols-outlined text-headline-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span id="confirm-order-number" class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">ORDER #KT-4829</span>
+                <h2 id="confirm-heading" class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+                  Thank you, Clara Jensen
+                </h2>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Your order is confirmed. A receipt has been prepared for <span id="confirm-email" class="text-light-on-surface font-medium">clara.jensen@studio-mail.org</span>.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Shipping to</span>
+                <p id="confirm-address" class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+                  418 NW Alder Street, Apt 3B, Portland, OR 97209
+                </p>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Estimated arrival</span>
+                <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+                  3–5 business days via Studio Ground
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+              <button id="continue-shopping-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Continue shopping</span>
+              </button>
+            </div>
+          </section>
+
+        </section>
+
+        <!-- Right Column: Order Summary -->
+        <aside class="lg:col-span-5 rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-md">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Order summary</h2>
+            <span id="summary-item-count" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">0 items</span>
+          </div>
+
+          <!-- Itemized List -->
+          <div id="summary-items" class="flex flex-col gap-gutter-md">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Cost Breakdown -->
+          <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Subtotal</span>
+              <span id="summary-subtotal" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">$0.00</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Studio shipping</span>
+              <span id="summary-shipping" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">Free</span>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Total</span>
+              <span id="summary-total" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">$0.00</span>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div> <!-- End #checkout-view -->
+
+  </main>
+
+  <!-- Minimal Studio Footer -->
+  <footer class="border-t border-light-outline-variant bg-light-surface-container-low">
+    <div class="w-full max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+      <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Kiln &amp; Table Studio — Portland, OR</p>
+      <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Cart saved automatically in your browser</p>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer Backdrop -->
+  <div id="cart-backdrop" hidden class="fixed inset-0 z-40 bg-light-inverse-surface/40 transition-opacity duration-surface-enter ease-surface-enter"></div>
+
+  <!-- Slide-Over Cart Drawer -->
+  <!-- COMPONENT: drawer-right -->
+  <aside id="cart-drawer" data-component-id="drawer-right" data-component-type="drawer" data-component-variant="right" aria-labelledby="cart-drawer-title" aria-hidden="true" hidden class="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-light-surface-container-lowest text-light-on-surface border-l border-light-outline-variant flex flex-col">
+    <header class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-light-outline-variant">
+      <div class="flex items-center gap-gutter-sm">
+        <h2 id="cart-drawer-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Your bag</h2>
+        <span id="drawer-cart-count" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">(0)</span>
+      </div>
+      <!-- COMPONENT: button-icon -->
+      <button id="cart-close-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close shopping bag" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <!-- Cart Line Items -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md">
+      <!-- Rendered by JS -->
+    </div>
+
+    <!-- Cart Footer -->
+    <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Items</span>
+        <span id="drawer-summary-count" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">0</span>
+      </div>
+      <div class="flex items-center justify-between">
+        <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Total</span>
+        <span id="drawer-cart-total" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">$0.00</span>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <button id="clear-cart-btn" type="button" class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change disabled:opacity-40 disabled:pointer-events-none">
+          <span data-design-text-token="label-lg">Clear</span>
+        </button>
+        <button id="checkout-btn" type="button" class="flex-1 px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change disabled:opacity-40 disabled:pointer-events-none">
+          <span data-design-text-token="label-lg">Proceed to checkout</span>
+        </button>
+      </div>
+    </footer>
+  </aside>
+
+    <script src="./script.js" defer></script>
+
+
+</body></html>
